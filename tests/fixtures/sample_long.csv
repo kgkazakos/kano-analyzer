@@ -1,0 +1,21 @@
+respondent_id,feature_id,feature_name,functional,dysfunctional
+R001,sso,Single sign-on,expect,dislike
+R002,sso,Single sign-on,expect,dislike
+R003,sso,Single sign-on,expect,dislike
+R004,sso,Single sign-on,neutral,dislike
+R005,sso,Single sign-on,expect,dislike
+R001,dark_mode,Dark mode,like,neutral
+R002,dark_mode,Dark mode,like,neutral
+R003,dark_mode,Dark mode,like,expect
+R004,dark_mode,Dark mode,neutral,neutral
+R005,dark_mode,Dark mode,like,neutral
+R001,realtime,Real-time collaboration,like,dislike
+R002,realtime,Real-time collaboration,like,dislike
+R003,realtime,Real-time collaboration,like,dislike
+R004,realtime,Real-time collaboration,expect,dislike
+R005,realtime,Real-time collaboration,like,dislike
+R001,emoji_picker,Emoji picker,neutral,neutral
+R002,emoji_picker,Emoji picker,neutral,live_with
+R003,emoji_picker,Emoji picker,neutral,neutral
+R004,emoji_picker,Emoji picker,neutral,neutral
+R005,emoji_picker,Emoji picker,live_with,live_with

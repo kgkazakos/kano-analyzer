@@ -1,0 +1,4 @@
+respondent_id,sso_func,sso_dysf,dark_mode_func,dark_mode_dysf
+R001,expect,dislike,like,neutral
+R002,expect,dislike,like,neutral
+R003,expect,dislike,like,expect

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kano-analyzer"
+version = "0.1.0"
+description = "LLM-augmented Kano model analysis for product research."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Kostas Kazakos", email = "kostas@kgkazakos.dev" },
+]
+keywords = [
+    "ux-research",
+    "kano-model",
+    "product-research",
+    "survey-analysis",
+    "computational-product-research",
+    "cpr",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.0",
+    "streamlit>=1.32",
+    "matplotlib>=3.7",
+    "dspy-ai>=2.4",
+    "litellm>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+kano-analyzer = "kano_analyzer.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/kgkazakos/kano-analyzer"
+Issues = "https://github.com/kgkazakos/kano-analyzer/issues"
+"CPR Series" = "https://github.com/kgkazakos"
+
+[tool.setuptools.packages.find]
+include = ["kano_analyzer*"]
+exclude = ["tests*", "examples*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "llm: tests that require LLM backends (skipped by default in CI).",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [".git", "__pycache__", "build", "dist", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

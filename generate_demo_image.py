@@ -250,7 +250,7 @@ def main(out_path: str):
 
     backends = [
         ("anthropic", "Claude Opus 4.7",   "claude-opus-4-7"),
-        ("google",    "Gemini 3.1 Pro",    "gemini-3.1-pro"),
+        ("google",    "Gemini 4 Argon",    "gemini-4-argon"),
         ("openai",    "GPT 5.5",           "gpt-5.5"),
     ]
     llm_top = llm_section_top - 0.058

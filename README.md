@@ -1,6 +1,6 @@
 # kano-analyzer
 
-**LLM-augmented Kano model analysis for product research.** Classify product features along the Kano model from survey data, with optional narrative interpretation from Claude Opus, Gemini 3.1 Pro, or GPT 5.5.
+**LLM-augmented Kano model analysis for product research.** Classify product features along the Kano model from survey data, with optional narrative interpretation from Claude Opus, Gemini 4 Neon, or GPT 5.5.
 
 Tool 26 in the [CPR Orbital Series](https://github.com/kgkazakos).
 
@@ -23,7 +23,7 @@ It is not a survey platform. Bring your own data — long or wide format CSV.
 - **Canonical Kano evaluation table** (Kano et al., 1984) — exhaustively unit tested for all 25 functional × dysfunctional combinations.
 - **Berger CS+ / CS- coefficients** (Berger et al., 1993) for satisfaction and dissatisfaction strength.
 - **Bimodal detection** — flags features where the top two categories are within 10 percentage points, so disagreement does not disappear into a single modal label.
-- **Three LLM backends, on by default** — `anthropic/claude-opus-4-7`, `gemini/gemini-3.1-pro`, `openai/gpt-5.5`. Auto-detected from environment; gracefully falls back to rule-based output if no API key is set.
+- **Three LLM backends, on by default** — `anthropic/claude-opus-4-7`, `gemini/gemini-4-neon`, `openai/gpt-5.5`. Auto-detected from environment; gracefully falls back to rule-based output if no API key is set.
 - **Streamlit UI** for end-to-end exploration: upload, classify, plot, read narrative, export JSON.
 - **CLI for CI integration** — `analyze`, `enrich`, `generate`, `ui`.
 - **Long or wide CSV** input with autodetect.
@@ -126,7 +126,7 @@ When no API key is detected, those fields stay `null` and the rest of the output
 When multiple keys are present, the first available in this order wins:
 
 1. `ANTHROPIC_API_KEY` → `anthropic/claude-opus-4-7`
-2. `GEMINI_API_KEY` → `gemini/gemini-3.1-pro`
+2. `GEMINI_API_KEY` → `gemini/gemini-4-neon`
 3. `OPENAI_API_KEY` → `openai/gpt-5.5`
 
 Override with `--llm-backend` (CLI) or the sidebar selector (UI).

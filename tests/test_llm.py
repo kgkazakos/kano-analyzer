@@ -82,14 +82,14 @@ def test_select_backend_preferred_used_if_available(monkeypatch):
     _clear_keys(monkeypatch)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "k1")
     monkeypatch.setenv("GEMINI_API_KEY", "k2")
-    assert select_backend("gemini/gemini-3.1-pro") == "gemini/gemini-3.1-pro"
+    assert select_backend("gemini/gemini-4-neon") == "gemini/gemini-4-neon"
 
 
 def test_select_backend_preferred_falls_back_when_unavailable(monkeypatch):
     _clear_keys(monkeypatch)
     monkeypatch.setenv("OPENAI_API_KEY", "k")
     # User asks for Gemini but only OpenAI is configured
-    assert select_backend("gemini/gemini-3.1-pro") == "openai/gpt-5.5"
+    assert select_backend("gemini/gemini-4-neon") == "openai/gpt-5.5"
 
 
 def test_enrich_results_no_backend_returns_unchanged(monkeypatch):
